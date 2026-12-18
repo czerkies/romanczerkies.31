@@ -90,7 +90,7 @@ GitHub Project: [Web Platform Experiments](https://github.com/users/czerkies/pro
 
 | Version     | Date       |
 | :---------- | :--------- |
-| [v31.25.0]  | 2026-01-09 |
+| [v31.25.0]  | 2027-01-09 |
 | [v31.24.0]  | 2026-10-09 |
 | [v31.23.0]  | 2026-06-09 |
 | [v31.22.0]  | 2026-01-09 |
