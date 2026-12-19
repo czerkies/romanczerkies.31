@@ -172,7 +172,7 @@
                         }
                         @keyframes --_load-scroll {
                             100% {
-                                background: var(--_fill-initial, var(--fill-primary))
+                                background-color: var(--_fill-initial, var(--fill-primary))
                             }
                         }
                         :scope {
@@ -242,7 +242,7 @@
                                         display: block;
                                         padding-block: var(--gutter-block);
                                         padding-inline: var(--_link-inline, var(--gutter-block));
-                                        background: var(--_fill-initial, var(--fill-primary));
+                                        background-color: var(--_fill-initial, var(--fill-primary));
                                         color: inherit;
                                         font-size: var(--font-size-primary);
                                         text-decoration: var(--text-decoration, none);
@@ -277,8 +277,17 @@
                                             --_fill-initial: var(--_fill-focus, var(--fill-secondary));
                                             --_outline-offset: 1;
                                             --_animation-outline: var(--animation-duration-secondary);
-                                            --_transition-background-outline: calc(var(--_animation-outline) / 2);
-                                            --_transition-background: var(--_transition-background-outline, var(--transition-duration-secondary));
+                                            --_transition-background: if(
+                                                style(--_animation-outline): calc(var(--_animation-outline) / 2);
+                                                else: var(--transition-duration-secondary)
+                                            );
+                                            @supports not (transition-duration: if(
+                                                style(--_animation-outline): 1;
+                                                else: 0
+                                            )) {
+                                                --_transition-background-fallback: calc(var(--_animation-outline) / 2);
+                                                --_transition-background: var(--_transition-background-fallback, var(--transition-duration-secondary))
+                                            }
                                             outline: var(--label-secondary) solid var(--gutter-min)
                                         }
                                     }
