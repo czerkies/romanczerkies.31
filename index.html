@@ -105,8 +105,13 @@
                     ::target-text {
                         --_fill: var(--fill-tertiary)
                     }
-                    body, h1, h2, ul, p {
+                    body, :heading, ul, p {
                         margin: 0
+                    }
+                    @supports not selector(:heading) {
+                         body, h1, h2, ul, p {
+                            margin: 0
+                        }
                     }
                 }
                 @layer layouts {
@@ -137,10 +142,18 @@
                     }
                 }
                 @layer components {
-                    @scope (h1, h2) to (> *) {
+                    @scope (:heading(1, 2)) to (> *) {
                         :scope {
                             color: var(--label-primary);
                             font: inherit
+                        }
+                    }
+                    @supports not selector(:heading(1, 2)) {
+                        @scope (h1, h2) to (> *) {
+                            :scope {
+                                color: var(--label-primary);
+                                font: inherit
+                            }
                         }
                     }
                     @scope (main) to (:is(h2, p) > *) {
