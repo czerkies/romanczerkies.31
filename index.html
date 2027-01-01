@@ -235,19 +235,6 @@
                                         --_gap: 0
                                     }
                                 }
-                                @supports not (animation-timeline: scroll(inline self)) {
-                                    @container (inline-size >= 900px) {
-                                        --_fill-initial: transparent;
-                                        --_fill-focus: var(--fill-primary);
-                                        --_gap: var(--gutter-min);
-                                        --_gutter: 0;
-                                        --_link-inline: var(--gutter-inline);
-                                        @media (any-hover: hover) {
-                                            --_fill-hover: var(--fill-primary);
-                                            --_gap: 0
-                                        }
-                                    }
-                                }
                                 li {
                                     padding-inline-start: var(--_gutter, var(--gutter-inline));
                                     scroll-snap-align: start;
